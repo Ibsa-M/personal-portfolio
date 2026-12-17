@@ -18,10 +18,13 @@
       ]
     },
     {
-      "source": "/(.*\\.[0-9a-f]{8,}\\.(js|css|svg|png|jpg|webp|woff2))",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+  "source": "/(.*)\\.(js|css|svg|png|jpg|webp|woff2)",
+  "headers": [
+    {
+      "key": "Cache-Control",
+      "value": "public, max-age=31536000, immutable"
     }
+  ]
+}
   ]
 }
