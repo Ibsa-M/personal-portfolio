@@ -1,81 +1,65 @@
-# 🌐 Personal Portfolio — Ibsa Magarsa Lamessa
+# Personal Portfolio — Ibsa Magarsa Lamessa
 
-Welcome to my personal portfolio website!  
-This portfolio showcases my projects, technical skills, and experience in Software Engineering, Machine Learning, and Web Development.
+A static, responsive personal portfolio for a backend and AI engineering profile. It uses plain HTML, CSS, and vanilla JavaScript and is designed for GitHub Pages.
 
-🔗 **Live Website:**  
-https://Ibsa-M.github.io/personal-portfolio/
+## Live site
 
-# 👨‍💻 About Me
+https://ibsa-m.github.io/personal-portfolio/
 
-Hi, I'm **Ibsa Magarsa Lamessa**,  
-a Software Engineering student passionate about:
+## Features
 
-- Artificial Intelligence (AI)
-- Machine Learning (ML)
-- Full Stack Development
-- Data Science
-- Algorithm Design
+- Mobile-first layout with sticky navigation
+- Light and dark themes with system preference and persisted choice
+- Accessible menu, skip link, visible focus styles, and semantic sections
+- IntersectionObserver reveal behavior with reduced-motion support
+- Project case-study pages
+- Resume download
+- SEO metadata, Open Graph, JSON-LD, sitemap, and robots.txt
+- Inline SVG icons and a 480px WebP portrait
 
-I enjoy solving real-world problems and building intelligent systems using modern technologies.
+## Structure
 
-# 🛠️ Technologies Used
+```text
+.
+├── index.html
+├── style.css
+├── script.js
+├── favicon.svg
+├── sitemap.xml
+├── robots.txt
+├── files/
+│   ├── Ibsa_Resume.pdf
+│   ├── My_Photo.jpg
+│   └── My_Photo.webp
+└── projects/
+    ├── weha-health.html
+    ├── flyrank-billing.html
+    └── ccts.html
+```
 
-This portfolio was built using:
+## Run locally
 
-- **HTML5** — Structure
-- **CSS3** — Styling & Responsive Design
-- **JavaScript (Vanilla JS)** — Interactivity
-- **Git & GitHub** — Version Control
-- **GitHub Pages** — Hosting
-
-# ✨ Features
-
-- Responsive Design (Mobile Friendly)
-- Dark Mode Toggle
-- Typing Animation
-- Smooth Scrolling Navigation
-- Project Cards Layout
-- GitHub & LinkedIn Integration
-- Resume Download Button
-
-# 📂 Featured Projects
-
-## 📊 Telco Churn Prediction
-Machine learning project predicting customer churn using telecom datasets.
-
-🔗 GitHub:  
-https://github.com/Ibsa-M/Telco-Churn-Analysis-Dataset
-
-## 🌍 Countries App
-Web/mobile application displaying country information using APIs.
-
-🔗 GitHub:  
-https://github.com/Ibsa-M/Countries-App-Mobile-
-
-## 🚢 Titanic Survival Prediction
-Machine learning model predicting passenger survival using Titanic dataset.
-
-🔗 GitHub:  
-https://github.com/Ibsa-M/Custom-and-Titanic-project
-
-## ❤️ Cardio Performance Analysis
-Data analysis project evaluating cardiovascular health metrics.
-
-🔗 GitHub:  
-https://github.com/Ibsa-M/Cardio-Performance-Analysis-and-Titanic-Survival-Logic-Data-Set
-
-<!-- # 📸 Screenshots
-
-(Add screenshots here later)
-
-Example:
-
-![Portfolio Screenshot](images/portfolio-preview.png) -->
-
-# 📥 How to Run Locally
-
-Clone the repository:
+No build step or package installation is required.
 
 ```bash
-git clone https://github.com/Ibsa-M/personal-portfolio.git
+cd personal-portfolio
+python3 -m http.server 4173
+```
+
+Open http://localhost:4173/.
+
+## Deploy to GitHub Pages
+
+1. Commit and push the `redesign` branch.
+2. Open a pull request into `main`.
+3. Merge the PR.
+4. In repository settings, enable GitHub Pages:
+   - Source: Deploy from a branch
+   - Branch: `main`
+   - Folder: `/ (root)`
+
+## Contact
+
+- Email: magarsaibsa25@gmail.com
+- GitHub: https://github.com/Ibsa-M
+- LinkedIn: https://linkedin.com/in/ibsa-magarsa-054b18367/

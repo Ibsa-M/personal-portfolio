@@ -1,390 +1,208 @@
-<!-- ========================= -->
-<!-- index.html -->
-<!-- ========================= -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ibsa Magarsa Portfolio</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- GOOGLE FONT -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- DEV ICONS -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-    <!-- FONT AWESOME -->
-    <script src="https://kit.fontawesome.com/19eb38084a.js"
-        crossorigin="anonymous"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ibsa Magarsa Lamessa | Backend & AI Engineer</title>
+  <meta name="description" content="Portfolio of Ibsa Magarsa Lamessa, a Software Engineering student building backend systems and AI-powered, agentic applications.">
+  <link rel="canonical" href="https://ibsa-m.github.io/personal-portfolio/">
+  <meta property="og:title" content="Ibsa Magarsa Lamessa | Backend & AI Engineer">
+  <meta property="og:description" content="Backend Developer (Node.js & FastAPI) | AI Engineer | Building AI-Powered & Agentic Systems">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ibsa-m.github.io/personal-portfolio/">
+  <meta property="og:image" content="https://ibsa-m.github.io/personal-portfolio/files/My_Photo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ibsa Magarsa Lamessa",
+    "jobTitle": "Backend Developer and AI Engineer",
+    "email": "mailto:magarsaibsa25@gmail.com",
+    "address": {"@type":"PostalAddress","addressCountry":"ET"},
+    "url": "https://ibsa-m.github.io/personal-portfolio/",
+    "sameAs": [
+      "https://github.com/Ibsa-M",
+      "https://linkedin.com/in/ibsa-magarsa-054b18367/",
+      "https://leetcode.com/u/Ibsa_Magarsa/",
+      "https://codeforces.com/profile/Ibsa_Magarsa/"
+    ]
+  }
+  </script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="logo" href="#home" aria-label="Ibsa Magarsa, home">IM<span>.</span></a>
+      <button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="theme-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.47A7 7 0 0 1 12 3Z"/></svg>
+      </button>
+      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- ========================= -->
-    <!-- NAVBAR -->
-    <!-- ========================= -->
+  <main id="main-content">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Backend · AI · Agentic systems</p>
+        <h1 id="hero-title">Ibsa Magarsa Lamessa</h1>
+        <p class="positioning">Backend Developer (Node.js &amp; FastAPI) | AI Engineer | Building AI-Powered &amp; Agentic Systems</p>
+        <p class="hero-description">I am a third-year Software Engineering student at Adama Science and Technology University, moving into fourth year. I build backend services and AI-powered systems with an emphasis on practical, grounded engineering.</p>
+        <p class="status">NSK.AI Developer, Weha Health co-founder</p>
+        <div class="button-row" aria-label="Profile links">
+          <a class="button primary" href="files/Ibsa_Resume.pdf" download>Download resume</a>
+          <a class="button" href="https://github.com/Ibsa-M" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="button" href="https://linkedin.com/in/ibsa-magarsa-054b18367/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="button" href="mailto:magarsaibsa25@gmail.com">Contact</a>
+        </div>
+      </div>
+    </section>
 
-    <header>
+    <section class="section container reveal" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><p class="eyebrow">01 / About</p><h2 id="about-title">Engineering focus</h2></div>
+      <div class="about-layout">
+        <img class="profile-photo" src="files/My_Photo.webp" width="480" height="480" alt="Portrait of Ibsa Magarsa Lamessa">
+        <div class="prose">
+          <p>I am studying Software Engineering at ASTU and focusing on backend development with Node.js and FastAPI. My work connects reliable APIs, databases, and AI services.</p>
+          <p>I am also building AI-powered and agentic systems, with attention to clear architecture, practical limitations, and responsible use of language and speech models.</p>
+          <!-- TODO(ibsa): confirm whether the portrait should remain in About or move to the Hero. -->
+        </div>
+      </div>
+    </section>
 
-        <nav class="navbar">
+    <section class="section container reveal" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><p class="eyebrow">02 / Experience</p><h2 id="experience-title">Experience</h2></div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="meta">Current</p><h3>Developer · NSK.AI</h3>
+          <p>Work is private.</p>
+          <!-- TODO(ibsa): 1-2 sentences of what I can say publicly about this role. -->
+        </article>
+        <article class="timeline-item">
+          <p class="meta">Udara Project 2026 · NSK.AI</p><h3>Co-founder · Weha Health</h3>
+          <p>Co-founded Weha Health, formerly HealthBridge Africa.</p>
+          <!-- TODO(ibsa): confirm exact title wording for the Weha Health role. -->
+        </article>
+      </div>
+    </section>
 
-            <h2 class="logo">
-                Ibsa
-            </h2>
-
-            <ul class="nav-links" id="navLinks">
-
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-
-            </ul>
-
-            <div class="nav-buttons">
-
-                <button id="darkToggle">
-                    🌙
-                </button>
-
-                <div class="hamburger" id="hamburger">
-
-                    <i class="fa-solid fa-bars"></i>
-
-                </div>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-    <!-- ========================= -->
-    <!-- HERO -->
-    <!-- ========================= -->
-
-    <section id="home" class="hero">
-
-        <div class="hero-content">
-
-            <div class="hero-image">
-
-                <img src="files/My_Photo.jpg"
-                    alt="Ibsa Profile Photo">
-
-            </div>
-
-            <h1>
-
-                Hi, I'm
-                <span>Ibsa Magarsa</span>
-
-            </h1>
-
-            <h2>
-
-                <span id="typing"></span>
-
-            </h2>
-
-            <p class="hero-description">
-
-                Motivated Software Engineering student passionate
-                about AI, Machine Learning, Data Science,
-                and Full-Stack Web and App Development, Artificial Intelligence and Agentic Systems.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="files/Ibsa_Resume.pdf"
-                    download
-                    class="btn">
-
-                    Download Resume
-
-                </a>
-
-                <a href="https://github.com/Ibsa-M"
-                    target="_blank"
-                    class="btn-outline">
-
-                    GitHub
-
-                </a>
-
-                <a href="https://www.linkedin.com/in/ibsa-magarsa-054b18367/"
-                    target="_blank"
-                    class="btn-outline">
-
-                    LinkedIn
-
-                </a>
-
-            </div>
-
+    <section class="section reveal" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">03 / Projects</p><h2 id="projects-title">Selected work</h2></div>
+        <div class="featured-grid">
+          <article class="featured-card">
+            <p class="meta">Team project · AI pipeline engineering</p><h3>Weha Health</h3>
+            <p>A multilingual maternal-health voice triage system. My listed role is AI pipeline engineering and Amharic validation.</p>
+            <div class="tag-list"><span>React</span><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span></div>
+            <a class="text-link" href="projects/weha-health.html">Read case study <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="featured-card">
+            <p class="meta">Own repository · Backend engineering</p><h3>FlyRank Metering &amp; Billing Engine</h3>
+            <p>An idempotent Node.js and PostgreSQL billing backend for fine-grained AI usage, quotas, and Stripe webhooks.</p>
+            <div class="tag-list"><span>Node.js</span><span>PostgreSQL</span><span>Stripe</span><span>Docker</span></div>
+            <a class="text-link" href="projects/flyrank-billing.html">Read case study <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="featured-card">
+            <p class="meta">Team project · Backend contributor</p><h3>CCTS</h3>
+            <p>Customer Complaint Tracking System for Bulk Customers.</p>
+            <div class="tag-list"><span>Backend</span><span>Team project</span></div>
+            <a class="text-link" href="projects/ccts.html">Read case study <span aria-hidden="true">→</span></a>
+          </article>
         </div>
 
-    </section>
-
-    <!-- ========================= -->
-    <!-- ABOUT -->
-    <!-- ========================= -->
-
-    <section id="about" class="section reveal">
-
-        <h2 class="section-title">
-            About Me
-        </h2>
-
-        <p class="about-text">
-
-            I am a Software Engineering student with
-            hands-on experience in Machine Learning,
-            Java development, Data Analysis,
-            and modern Web Development.
-
-            I have built projects involving predictive
-            modeling, APIs, data visualization,
-            and intelligent systems using Python,
-            Java, JavaScript, and modern technologies.
-
-            I am passionate about Artificial Intelligence,
-            Agentic AI systems, and solving real-world
-            problems through software engineering.
-
-        </p>
-
-    </section>
-
-    <!-- ========================= -->
-    <!-- SKILLS -->
-    <!-- ========================= -->
-
-    <section id="skills" class="section reveal">
-
-        <h2 class="section-title">
-            Skills
-        </h2>
-
-        <div class="skills-grid">
-
-            <div class="skill">
-
-                <i class="devicon-python-plain colored"></i>
-
-                <span>Python</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-java-plain colored"></i>
-
-                <span>Java</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-cplusplus-plain colored"></i>
-
-                <span>C++</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-javascript-plain colored"></i>
-
-                <span>JavaScript</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-html5-plain colored"></i>
-
-                <span>HTML</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-css3-plain colored"></i>
-
-                <span>CSS</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-git-plain colored"></i>
-
-                <span>Git</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-github-original"></i>
-
-                <span>GitHub</span>
-
-            </div>
-
-            <div class="skill">
-
-                <i class="devicon-php-plain colored"></i>
-
-                <span>PHP</span>
-
-            </div>
-
+        <h3 class="subsection-title">Private work</h3>
+        <div class="compact-grid">
+          <article class="compact-card"><h4>NSK.AI</h4><p>Private work.</p></article>
+          <article class="compact-card"><h4>AI Customer Support Chatbot</h4><p>Private repository.</p><!-- TODO(ibsa): add 2 sentences I can say publicly about this project. --></article>
         </div>
 
-    </section>
-
-    <!-- ========================= -->
-    <!-- PROJECTS -->
-    <!-- ========================= -->
-
-    <section id="projects" class="section reveal">
-
-        <h2 class="section-title">
-            Projects
-        </h2>
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-
-                <h3>Telco Churn Prediction</h3>
-
-                <p>
-
-                    Machine Learning model predicting
-                    customer churn using telecom data.
-
-                </p>
-
-                <a href="https://github.com/Ibsa-M/Telco-Churn-Analysis-Dataset"
-                    target="_blank">
-
-                    View Project →
-
-                </a>
-
-            </div>
-
-            <div class="project-card">
-
-                <h3>Countries App</h3>
-
-                <p>
-
-                    Interactive application displaying
-                    country information using APIs.
-
-                </p>
-
-                <a href="https://github.com/Ibsa-M/Countries-App-Mobile-"
-                    target="_blank">
-
-                    View Project →
-
-                </a>
-
-            </div>
-
-            <div class="project-card">
-
-                <h3>Titanic Prediction</h3>
-
-                <p>
-
-                    Predictive Machine Learning project
-                    using Titanic survival dataset.
-
-                </p>
-
-                <a href="https://github.com/Ibsa-M/Custom-and-Titanic-project"
-                    target="_blank">
-
-                    View Project →
-
-                </a>
-
-            </div>
-
+        <h3 class="subsection-title">Data &amp; ML coursework</h3>
+        <div class="course-grid">
+          <a href="https://github.com/Ibsa-M/Telco-Churn-Analysis-Dataset" target="_blank" rel="noreferrer">Telco Churn <span>↗</span></a>
+          <a href="https://github.com/Ibsa-M/Custom-and-Titanic-project" target="_blank" rel="noreferrer">Titanic project <span>↗</span></a>
+          <a href="https://github.com/Ibsa-M/Cardio-Performance-Analysis-and-Titanic-Survival-Logic-Data-Set" target="_blank" rel="noreferrer">Cardio Performance <span>↗</span></a>
+          <a href="https://github.com/Ibsa-M/Countries-App-Mobile-" target="_blank" rel="noreferrer">Countries App <span>↗</span></a>
+          <a href="https://github.com/Ibsa-M/Rock-Paper-Scissors-Game" target="_blank" rel="noreferrer">Rock Paper Scissors <span>↗</span></a>
+          <!-- TODO(ibsa): verify and add the Campus Navigator repository link and read its description. -->
+          <a href="https://github.com/Ibsa-M/Statistical-Engineering-Simulation-Project" target="_blank" rel="noreferrer">Statistical Engineering Simulation <span>↗</span></a>
+          <a href="https://github.com/Ibsa-M/Community-Financial-Inclusion" target="_blank" rel="noreferrer">Community Financial Inclusion <span>↗</span></a>
         </div>
-
+      </div>
     </section>
 
-    <!-- ========================= -->
-    <!-- CONTACT -->
-    <!-- ========================= -->
-
-    <section id="contact" class="section reveal">
-
-        <h2 class="section-title">
-            Contact Me
-        </h2>
-
-        <div class="contact-links">
-
-            <a href="mailto:magarsaibsa25@gmail.com">
-
-                📧 Email
-
-            </a>
-
-            <a href="https://github.com/Ibsa-M"
-                target="_blank">
-
-                🐙 GitHub
-
-            </a>
-
-            <a href="https://www.linkedin.com/in/ibsa-magarsa-054b18367/"
-                target="_blank">
-
-                💼 LinkedIn
-
-            </a>
-
-        </div>
-
+    <section class="section container reveal" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading"><p class="eyebrow">04 / Skills</p><h2 id="skills-title">Technical skills</h2></div>
+      <div class="skills-layout">
+        <div><h3>Actively using</h3><ul class="skill-list"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>JavaScript</li><li>PostgreSQL</li><li>Git / GitHub</li></ul></div>
+        <div><h3>Experienced with</h3><ul class="skill-list"><li>Django</li><li>Java</li><li>React</li><li>Docker</li><li>MySQL</li><li>HTML / CSS</li><li>Tailwind</li><li>LLM / RAG integration</li><li>AI API integration</li></ul></div>
+        <div><h3>Learning</h3><ul class="skill-list"><li>AWS</li><li>Agentic frameworks</li><li>Flutter</li><li>Laravel / PHP</li><li>Vue.js</li></ul></div>
+      </div>
+      <p class="coursework-note"><strong>Coursework languages:</strong> C, C++, C#</p>
     </section>
 
-    <!-- ========================= -->
-    <!-- FOOTER -->
-    <!-- ========================= -->
+    <section class="section container reveal" id="education" aria-labelledby="education-title">
+      <div class="section-heading"><p class="eyebrow">05 / Education &amp; programs</p><h2 id="education-title">Learning</h2></div>
+      <div class="list-grid">
+        <article><p class="meta">Education</p><h3>Adama Science and Technology University</h3><p>BSc Software Engineering</p></article>
+        <article><p class="meta">Training</p><h3>Frontier Tech Leaders Programme</h3><p>Agentic AI training</p></article>
+        <article><p class="meta">Course</p><h3>Coursera</h3><p>Agents and Agentic AI With Python &amp; Generative AI</p></article>
+        <article><p class="meta">2026 participant</p><h3>GCI World 2026</h3><p>Matsuo-Iwasawa Laboratory, University of Tokyo</p></article>
+        <article><p class="meta">Certificates</p><h3>FlyRank AI Internship</h3><p>Backend AI Engineering Certificate; AI Fluency Certificate; recommendation letter</p></article>
+        <article><p class="meta">Cohort #6</p><h3>OctoPrep x PLP</h3><p>Employment Readiness Cohort</p></article>
+      </div>
+    </section>
 
-    <footer>
+    <section class="section container reveal" id="community" aria-labelledby="community-title">
+      <div class="section-heading"><p class="eyebrow">06 / Community &amp; achievements</p><h2 id="community-title">Community</h2></div>
+      <div class="community-grid">
+        <article><h3>IOAI</h3><p>Academic Pool Member.</p></article>
+        <article><h3>AOAI</h3><p>Candidate in the African Scientific Committee election, not elected. Participated through interviews and a vision presentation.</p></article>
+        <article><h3>Sahara CodeSwitch competition</h3><p>Masakhane Benchmark category winner, team result.</p></article>
+      </div>
+      <!-- TODO(ibsa): confirm whether I took part in "The Build 2026" win listed on the Weha site. -->
+    </section>
 
-        <p>
-            © 2026 Ibsa Magarsa
-        </p>
+    <section class="section container reveal" id="contact" aria-labelledby="contact-title">
+      <div class="section-heading"><p class="eyebrow">07 / Contact</p><h2 id="contact-title">Let’s connect</h2></div>
+      <div class="contact-grid">
+        <a href="mailto:magarsaibsa25@gmail.com"><span>Email</span><strong>magarsaibsa25@gmail.com</strong></a>
+        <a href="https://linkedin.com/in/ibsa-magarsa-054b18367/" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>ibsa-magarsa</strong></a>
+        <a href="https://github.com/Ibsa-M" target="_blank" rel="noreferrer"><span>GitHub</span><strong>@Ibsa-M</strong></a>
+        <a href="https://leetcode.com/u/Ibsa_Magarsa/" target="_blank" rel="noreferrer"><span>LeetCode</span><strong>Ibsa_Magarsa</strong></a>
+        <a href="https://codeforces.com/profile/Ibsa_Magarsa" target="_blank" rel="noreferrer"><span>Codeforces</span><strong>Ibsa_Magarsa</strong></a>
+      </div>
+    </section>
 
-    </footer>
+    <aside class="todo-summary container" aria-label="Information to confirm">
+      <h2>TODO(ibsa)</h2>
+      <ul>
+        <li>Confirm whether the portrait belongs in the About section or Hero.</li>
+        <li>Provide 1–2 public sentences for the NSK.AI Developer role.</li>
+        <li>Confirm the exact Weha Health co-founder title wording.</li>
+        <li>Clarify specific parts of the Weha pipeline personally built.</li>
+        <li>Confirm Telegram handle; omit it if you do not want it published.</li>
+        <li>Verify and add the Campus Navigator repository link and description.</li>
+        <li>Provide 2 public sentences for the AI Customer Support Chatbot project.</li>
+        <li>Confirm whether I participated in “The Build 2026” win.</li>
+      </ul>
+    </aside>
+  </main>
 
-    <!-- JS -->
-    <script src="script.js"></script>
-
+  <footer class="footer"><div class="container"><p>© <span id="year">2026</span> Ibsa Magarsa Lamessa</p><a href="#home">Back to top ↑</a></div></footer>
+  <script src="script.js"></script>
 </body>
-
 </html>
-
