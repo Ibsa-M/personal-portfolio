@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weha Health — Case Study | Ibsa Magarsa</title>
+  <meta name="description" content="Case study for Weha Health, a multilingual maternal-health voice triage team project.">
+  <link rel="canonical" href="https://ibsa-m.github.io/personal-portfolio/projects/weha-health.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><nav class="navbar container" aria-label="Primary navigation"><a class="logo" href="../index.html">IM<span>.</span></a><button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.47A7 7 0 0 1 12 3Z"/></svg></button><a class="text-link" href="../index.html#projects">← All projects</a></nav></header>
+  <main id="main-content" class="container section">
+    <p class="eyebrow">Team project</p><h1>Weha Health</h1>
+    <p class="positioning">A multilingual maternal-health voice triage agent.</p>
+    <section><h2>Problem</h2><p>Pregnant women and families across Nigeria, Ghana, and Ethiopia may not recognize danger signs or have someone to ask in a language they speak naturally, including code-switching.</p></section>
+    <section><h2>My role</h2><p>I am credited in the team README for <strong>AI pipeline engineering and Amharic validation</strong>. The project is a team effort:</p><ul><li>David Nelson — backend, AI pipeline, escalation, deployment</li><li>Ibukun Oluwafemi — frontend, UI/UX, Yoruba validation</li><li>Ibsa Magarsa — AI pipeline engineering, Amharic validation</li><li>Peggy Eyram Attah — user research, Akan validation</li></ul><!-- TODO(ibsa): add any specific pipeline components I personally built. --></section>
+    <section><h2>Architecture</h2><svg role="img" aria-label="Architecture from voice input through web gateway, AI pipeline, and alerts" viewBox="0 0 860 180" style="width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+      <g fill="var(--surface-2)" stroke="var(--border)"><rect x="20" y="50" width="150" height="80" rx="8"/><rect x="240" y="50" width="150" height="80" rx="8"/><rect x="460" y="20" width="150" height="140" rx="8"/><rect x="680" y="50" width="150" height="80" rx="8"/></g>
+      <g fill="var(--text)" font-family="sans-serif" font-size="16" text-anchor="middle"><text x="95" y="86">Voice / text</text><text x="95" y="108">React UI</text><text x="315" y="86">Express</text><text x="315" y="108">Gateway</text><text x="535" y="68">FastAPI</text><text x="535" y="92">STT · RAG · Triage</text><text x="535" y="116">PostgreSQL + pgvector</text><text x="755" y="86">WhatsApp · Telegram</text><text x="755" y="108">Facility lookup</text></g>
+      <g stroke="var(--accent)" stroke-width="3" marker-end="url(#arrow)"><path d="M170 90h70"/><path d="M390 90h70"/><path d="M610 90h70"/></g><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="var(--accent)"/></marker></defs>
+    </svg></section>
+    <section><h2>Key decisions</h2><ul><li>Voice triage extracts symptoms across turns and checks WHO-aligned danger signs.</li><li>Urgent outcomes independently alert a care team via WhatsApp and Telegram.</li><li>OpenStreetMap facility lookup has a language-matched static fallback.</li><li>Gemini embeddings and pgvector support a RAG-based general consultation flow across 15+ conditions.</li></ul></section>
+    <section><h2>Stack</h2><p>React + Tailwind, Node.js + Express, FastAPI, Docker, PostgreSQL + pgvector, Groq-hosted LLM, Gemini embeddings, Intron Sahara STT/TTS, Whisper, AssemblyAI, MMS, Twilio WhatsApp Sandbox, Telegram, PostHog, and GitHub Actions.</p></section>
+    <section><h2>Benchmark &amp; recognition</h2><p>The team compared four speech-to-text engines on 150 code-switched samples across five languages and published team-recorded audio as an open Hugging Face dataset. Sahara CodeSwitch / Masakhane recognition was a team result.</p></section>
+    <section><h2>Limitations</h2><ul><li>Escalation is a prototype using Twilio Sandbox, not live emergency dispatch.</li><li>No user authentication; sessions are device-bound.</li><li>Akan voice output currently falls back to English gTTS.</li><li>OpenStreetMap facility data density varies by region.</li></ul></section>
+    <section><h2>Links</h2><p><a class="text-link" href="https://weha-health-voice.vercel.app" target="_blank" rel="noreferrer">Live demo ↗</a> · <a class="text-link" href="https://github.com/Dav-Nelson/weha-health-voice" target="_blank" rel="noreferrer">Repository ↗</a> · <a class="text-link" href="https://www.wehahealth.com" target="_blank" rel="noreferrer">Website ↗</a></p></section>
+  </main>
+  <script src="../script.js"></script>
+</body>
+</html>
