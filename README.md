@@ -1,10 +1,12 @@
 # Personal Portfolio — Ibsa Magarsa Lamessa
 
-A static, responsive personal portfolio for a backend and AI engineering profile. It uses plain HTML, CSS, and vanilla JavaScript and is designed for GitHub Pages.
+A static, responsive personal portfolio for a backend and AI engineering profile. It uses plain HTML, CSS, and vanilla JavaScript and deploys to Vercel without a build step.
 
 ## Live site
 
-https://ibsa-m.github.io/personal-portfolio/
+https://ibsa-magarsa.vercel.app/
+
+<!-- TODO(ibsa): final vercel.app project name. -->
 
 ## Features
 
@@ -24,6 +26,10 @@ https://ibsa-m.github.io/personal-portfolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── site-config.js
+├── seo.js
+├── vercel.json
+├── 404.html
 ├── favicon.svg
 ├── sitemap.xml
 ├── robots.txt
@@ -48,15 +54,17 @@ python3 -m http.server 4173
 
 Open http://localhost:4173/.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-1. Commit and push the `redesign` branch.
-2. Open a pull request into `main`.
-3. Merge the PR.
-4. In repository settings, enable GitHub Pages:
-   - Source: Deploy from a branch
-   - Branch: `main`
-   - Folder: `/ (root)`
+1. Import the GitHub repository into Vercel.
+2. Select **Framework Preset: Other**.
+3. Leave **Build Command** empty.
+4. Set **Output Directory** to `.`.
+5. Deploy. `vercel.json` configures clean URLs, response security headers, and asset caching.
+
+Vercel creates preview deployments for pull requests and production deployments from the configured production branch. Use the PR preview URL to check changes before merging.
+
+`site-config.js` is the single runtime site-URL setting used to derive page canonical URLs, Open Graph URLs/images, and JSON-LD URLs. Because this site has no build step, the static fallback metadata plus `sitemap.xml` and `robots.txt` mirror the same placeholder and must be updated together when the final Vercel project name is confirmed.
 
 ## Contact
 

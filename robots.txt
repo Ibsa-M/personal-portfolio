@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibsa-m.github.io/personal-portfolio/sitemap.xml
+Sitemap: https://ibsa-magarsa.vercel.app/sitemap.xml
