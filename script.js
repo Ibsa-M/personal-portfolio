@@ -389,6 +389,7 @@ if (document.readyState === "loading") {
         actions.className = "form-fallback-actions";
         actions.innerHTML =
           '<a class="button small-button" href="https://wa.me/251934874799" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+          '<a class="button small-button" href="tel:+251934874799">Call</a>' +
           '<a class="button small-button" href="mailto:magarsaibsa25@gmail.com">Email</a>';
         statusEl.appendChild(actions);
       }
@@ -400,7 +401,7 @@ if (document.readyState === "loading") {
       if (honeypot && honeypot.value) return;
 
       if (!endpoint) {
-        showStatus("Form not connected yet, please use WhatsApp or email.", "error", true);
+        showStatus("Form not connected yet, please use WhatsApp, call, or email.", "error", true);
         return;
       }
 
@@ -423,10 +424,10 @@ if (document.readyState === "loading") {
           form.reset();
           showStatus("Thank you! Your message has been sent.", "success", false);
         } else {
-          showStatus("Could not send the message right now. Please use WhatsApp or email.", "error", true);
+          showStatus("Could not send the message right now. Please use WhatsApp, call, or email.", "error", true);
         }
       } catch (_) {
-        showStatus("Network error while sending. Please use WhatsApp or email.", "error", true);
+        showStatus("Network error while sending. Please use WhatsApp, call, or email.", "error", true);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
