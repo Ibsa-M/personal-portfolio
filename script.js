@@ -6,7 +6,7 @@ document.documentElement.classList.add("js");
     const toggle = document.getElementById("theme-toggle");
     if (!toggle) return;
     let savedTheme = null;
-    try { savedTheme = localStorage.getItem("theme"); } catch (_) {}
+    try { savedTheme = localStorage.getItem("theme"); } catch (_) { }
 
     const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : preferred;
@@ -23,9 +23,9 @@ document.documentElement.classList.add("js");
       const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = nextTheme;
       updateToggle(nextTheme);
-      try { localStorage.setItem("theme", nextTheme); } catch (_) {}
+      try { localStorage.setItem("theme", nextTheme); } catch (_) { }
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initMotionPreference() {
@@ -33,7 +33,7 @@ document.documentElement.classList.add("js");
     const root = document.documentElement;
     const osReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let saved = null;
-    try { saved = localStorage.getItem("animations"); } catch (_) {}
+    try { saved = localStorage.getItem("animations"); } catch (_) { }
 
     const initialMotion = saved === "on" || saved === "off" ? saved : (osReduced ? "off" : "on");
     root.dataset.motion = initialMotion;
@@ -52,10 +52,10 @@ document.documentElement.classList.add("js");
       const next = root.dataset.motion === "on" ? "off" : "on";
       root.dataset.motion = next;
       syncButton(next);
-      try { localStorage.setItem("animations", next); } catch (_) {}
+      try { localStorage.setItem("animations", next); } catch (_) { }
       window.dispatchEvent(new CustomEvent("motionchange", { detail: { motion: next } }));
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 function initTypingTagline() {
@@ -138,7 +138,7 @@ function initTypingTagline() {
     });
     window.addEventListener("motionchange", syncState);
     syncState();
-  } catch (_) {}
+  } catch (_) { }
 }
 
 if (document.readyState === "loading") {
@@ -176,7 +176,7 @@ if (document.readyState === "loading") {
         setOpen(false);
       }
     }, { passive: true });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initReveal() {
@@ -201,7 +201,7 @@ if (document.readyState === "loading") {
         els.forEach((el) => el.classList.add("is-visible"));
       }
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initActiveNav() {
@@ -218,7 +218,7 @@ if (document.readyState === "loading") {
       });
     }, { rootMargin: "-35% 0px -55%", threshold: 0 });
     sections.forEach((section) => observer.observe(section));
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initHeroConstellation() {
@@ -340,7 +340,7 @@ if (document.readyState === "loading") {
     });
 
     resize();
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initFilters() {
@@ -363,7 +363,7 @@ if (document.readyState === "loading") {
         });
       });
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initContactForm() {
@@ -388,8 +388,8 @@ if (document.readyState === "loading") {
         const actions = document.createElement("div");
         actions.className = "form-fallback-actions";
         actions.innerHTML =
-          '<a class="button small-button" href="https://wa.me/251934874799" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
-          '<a class="button small-button" href="tel:+251934874799">Call</a>' +
+          '<a class="button small-button" href="https://wa.me/251934874799" target="_blank" rel="noopener noreferrer"></a>' +
+          '<a class="button small-button" href="tel:+251934874799"></a>' +
           '<a class="button small-button" href="mailto:magarsaibsa25@gmail.com">Email</a>';
         statusEl.appendChild(actions);
       }
@@ -432,7 +432,7 @@ if (document.readyState === "loading") {
         if (submitBtn) submitBtn.disabled = false;
       }
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 (function initLightbox() {
@@ -483,7 +483,7 @@ if (document.readyState === "loading") {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !modal.hidden) close();
     });
-  } catch (_) {}
+  } catch (_) { }
 })();
 
 const year = document.getElementById("year");
