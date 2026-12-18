@@ -385,12 +385,47 @@ if (document.readyState === "loading") {
       statusEl.appendChild(p);
 
       if (showFallback) {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const makeSvg = (pathD) => {
+          const svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("aria-hidden", "true");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("d", pathD);
+          svg.appendChild(path);
+          return svg;
+        };
+
         const actions = document.createElement("div");
         actions.className = "form-fallback-actions";
-        actions.innerHTML =
-          '<a class="button small-button" href="https://wa.me/251934874799" target="_blank" rel="noopener noreferrer"></a>' +
-          '<a class="button small-button" href="tel:+251934874799"></a>' +
-          '<a class="button small-button" href="mailto:magarsaibsa25@gmail.com">Email</a>';
+
+        const waLink = document.createElement("a");
+        waLink.className = "icon-btn";
+        waLink.href = "https://wa.me/251934874799";
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.setAttribute("aria-label", "Message me on WhatsApp");
+        waLink.appendChild(makeSvg("M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"));
+
+        const callLink = document.createElement("a");
+        callLink.className = "icon-btn";
+        callLink.href = "tel:+251934874799";
+        callLink.setAttribute("aria-label", "Call me");
+        callLink.appendChild(makeSvg("M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"));
+
+        const emailLink = document.createElement("a");
+        emailLink.className = "button small-button";
+        emailLink.href = "mailto:magarsaibsa25@gmail.com";
+        emailLink.textContent = "Email";
+
+        actions.appendChild(waLink);
+        actions.appendChild(callLink);
+        actions.appendChild(emailLink);
         statusEl.appendChild(actions);
       }
     }
