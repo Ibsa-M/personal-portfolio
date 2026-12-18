@@ -423,8 +423,8 @@ if (document.readyState === "loading") {
         emailLink.href = "mailto:magarsaibsa25@gmail.com";
         emailLink.textContent = "Email";
 
-        actions.appendChild(waLink);
         actions.appendChild(callLink);
+        actions.appendChild(waLink);
         actions.appendChild(emailLink);
         statusEl.appendChild(actions);
       }
