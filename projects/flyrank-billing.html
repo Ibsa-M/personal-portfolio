@@ -14,28 +14,93 @@
   <meta name="twitter:title" content="FlyRank Billing Engine — Case Study | Ibsa Magarsa">
   <meta name="twitter:description" content="Case study for a Node.js and PostgreSQL metering and billing engine.">
   <meta name="twitter:image" content="https://ibsa-magarsa.vercel.app/files/My_Photo.webp">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
   <script src="../site-config.js"></script><script src="../seo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header"><nav class="navbar container" aria-label="Primary navigation"><a class="logo" href="../index.html">IM<span>.</span></a><button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.47A7 7 0 0 1 12 3Z"/></svg></button><a class="text-link" href="../index.html#projects">← All projects</a></nav></header>
-  <main id="main-content" class="container section">
-    <p class="eyebrow">Own repository · Backend</p><h1>FlyRank Metering &amp; Billing Engine</h1>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <div class="brand-group"><a class="logo" href="../index.html">Ibsa Magarsa<span>.</span></a></div>
+      <div class="nav-controls">
+        <button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.47A7 7 0 0 1 12 3Z"/></svg>
+        </button>
+        <a class="button small-button" href="../index.html#projects">← All projects</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="container section case-study-main">
+    <p class="eyebrow">Own repository · Backend</p>
+    <h1>FlyRank Metering &amp; Billing Engine</h1>
     <p class="positioning">Fine-grained AI usage metering with strict idempotency and quota enforcement.</p>
     <section><h2>Problem</h2><p>Track API calls and AI token usage across subscription plans while preventing duplicate events, concurrent quota races, and inaccurate cost calculation.</p></section>
     <section><h2>My role</h2><p>I built the repository and its backend implementation.</p></section>
-    <section><h2>Architecture</h2><svg role="img" aria-label="Client requests flow through billing service and PostgreSQL, with Stripe webhook integration" viewBox="0 0 860 180" style="width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
-      <g fill="var(--surface-2)" stroke="var(--border)"><rect x="20" y="50" width="150" height="80" rx="8"/><rect x="240" y="50" width="180" height="80" rx="8"/><rect x="490" y="50" width="150" height="80" rx="8"/><rect x="710" y="50" width="130" height="80" rx="8"/></g>
-      <g fill="var(--text)" font-family="sans-serif" font-size="16" text-anchor="middle"><text x="95" y="86">Client</text><text x="95" y="108">Idempotency-Key</text><text x="330" y="86">Node.js Service</text><text x="330" y="108">Quota + Cost</text><text x="565" y="86">PostgreSQL</text><text x="565" y="108">Ledger + Locks</text><text x="775" y="86">Stripe</text><text x="775" y="108">Webhooks</text></g>
-      <g stroke="var(--accent)" stroke-width="3" marker-end="url(#arrow)"><path d="M170 90h70"/><path d="M420 90h70"/><path d="M840 130H620"/></g><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="var(--accent)"/></marker></defs>
-    </svg></section>
-    <section><h2>Key decisions and trade-offs</h2><ul><li>Idempotency keys plus a tenant/idempotency unique constraint prevent duplicate usage events.</li><li><code>SELECT ... FOR UPDATE</code> serializes quota checks to prevent concurrent overuse.</li><li>Cached, fresh, reasoning, and output tokens are tracked separately for token-specific pricing.</li><li>Stripe webhook signatures are verified against the raw request body and events are deduplicated.</li><li>Docker Compose applies migrations automatically and includes Jest tests plus a quota demo seed.</li></ul></section>
-    <section><h2>Evidence</h2><p>The repository documents passing tests for idempotent retries, mismatch conflicts, quota boundaries, concurrency, signature forgery rejection, replay deduplication, and pricing integration.</p></section>
+    <section>
+      <h2>Architecture &amp; Idempotency / Quota Flow</h2>
+      <svg role="img" aria-label="Client App sends Idempotency-Key to POST /generate, Billing Service runs SELECT FOR UPDATE and unique constraint checks in PostgreSQL, returns 429 on quota exceed, and Stripe sends signed events to POST /webhooks" viewBox="0 0 880 260" style="width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0l8 4-8 4z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <g fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5">
+          <rect x="24" y="80" width="165" height="92" rx="10"/>
+          <rect x="255" y="42" width="230" height="168" rx="10"/>
+          <rect x="555" y="28" width="295" height="96" rx="10"/>
+          <rect x="555" y="148" width="295" height="84" rx="10"/>
+        </g>
+        <g fill="var(--text)" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+          <text x="106" y="114">Client App</text>
+          <text x="106" y="136" fill="var(--muted)" font-size="12.5" font-weight="500">POST /generate</text>
+          <text x="106" y="155" fill="var(--muted)" font-size="12.5" font-weight="500">Idempotency-Key</text>
+
+          <text x="370" y="74">Billing Service (Node.js)</text>
+          <text x="370" y="100" fill="var(--muted)" font-size="12.5" font-weight="500">1. Check Idempotency-Key</text>
+          <text x="370" y="122" fill="var(--muted)" font-size="12.5" font-weight="500">2. Atomic quota lock</text>
+          <text x="370" y="144" fill="var(--muted)" font-size="12.5" font-weight="500">3. Tiered token cost</text>
+          <text x="370" y="166" fill="var(--muted)" font-size="12.5" font-weight="500">4. Hard 429 if over quota</text>
+          <text x="370" y="192" fill="var(--accent)" font-size="12" font-weight="700">GET /usage · POST /webhooks</text>
+
+          <text x="702" y="60">PostgreSQL DB</text>
+          <text x="702" y="83" fill="var(--muted)" font-size="12.5" font-weight="500">SELECT ... FOR UPDATE row locks</text>
+          <text x="702" y="103" fill="var(--muted)" font-size="12.5" font-weight="500">Unique constraint (exactly-once)</text>
+
+          <text x="702" y="180">Stripe (SaaS)</text>
+          <text x="702" y="202" fill="var(--muted)" font-size="12.5" font-weight="500">Raw-body signed webhooks</text>
+          <text x="702" y="220" fill="var(--muted)" font-size="12.5" font-weight="500">Subscription lifecycle events</text>
+        </g>
+        <g stroke="var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+          <path d="M189 126h64"/>
+          <path d="M485 95l68-20"/>
+          <path d="M555 190l-68-20"/>
+        </g>
+      </svg>
+    </section>
+    <section><h2>Key decisions and trade-offs</h2><ul><li>Idempotency keys plus a tenant/idempotency unique constraint prevent duplicate usage events.</li><li><code>SELECT ... FOR UPDATE</code> serializes quota checks to prevent concurrent overuse.</li><li>Cached, fresh, reasoning, and output tokens are tracked separately for token-specific pricing in thousandths of a cent.</li><li>Stripe webhook signatures (<code>checkout.session.completed</code>, <code>customer.subscription.updated</code>, <code>customer.subscription.deleted</code>) are verified against the raw request body and events are deduplicated.</li><li>Docker Compose applies migrations automatically and includes Jest tests plus a quota demo seed.</li></ul></section>
+    <section><h2>Evidence</h2><p>The repository documents passing Jest tests for idempotent retries, mismatch conflicts, quota boundaries, concurrency, signature forgery rejection, replay deduplication, and pricing integration.</p></section>
     <section><h2>Stack</h2><p>Node.js, PostgreSQL, Stripe, Docker Compose, Jest.</p></section>
-    <section><h2>Limitations</h2><ul><li>No overage billing: usage beyond quota receives a hard 429.</li><li>No mid-cycle proration for subscription changes.</li><li>Synchronous quota checks may affect tail latency under heavy load.</li></ul></section>
-    <section><h2>Links</h2><p><a class="text-link" href="https://github.com/Ibsa-M/flyrank-capstone-metering-billing" target="_blank" rel="noreferrer">GitHub repository ↗</a></p></section>
+    <section><h2>Limitations</h2><ul><li>No overage billing: usage beyond quota receives a hard <code>429 Too Many Requests</code>.</li><li>No mid-cycle proration for subscription changes.</li><li>Synchronous quota checks on <code>/generate</code> may affect tail latency under heavy load.</li></ul></section>
+    <section><h2>Links</h2><p><a class="text-link" href="https://github.com/Ibsa-M/flyrank-capstone-metering-billing" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></p></section>
   </main>
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Ibsa Magarsa Lamessa</p>
+      <a href="../index.html#projects">Back to projects ↑</a>
+    </div>
+  </footer>
   <script src="../script.js"></script>
 </body>
 </html>
