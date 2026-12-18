@@ -24,6 +24,11 @@
           ? saved
           : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.dataset.theme = theme;
+        var savedMotion = localStorage.getItem("animations");
+        var motion = savedMotion === "on" || savedMotion === "off"
+          ? savedMotion
+          : (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+        document.documentElement.dataset.motion = motion;
       } catch (_) {}
     })();
   </script>
@@ -67,11 +72,11 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience &amp; Community</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#achievements">Achievements &amp; Certifications</a></li>
+        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -582,7 +587,10 @@
   <footer class="footer">
     <div class="container">
       <p>© <span id="year">2026</span> Ibsa Magarsa Lamessa</p>
-      <a href="#home">Back to top ↑</a>
+      <div class="footer-actions">
+        <button type="button" class="button small-button motion-toggle" id="motion-toggle" aria-pressed="false">Pause animations</button>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </div>
   </footer>
   <script src="script.js"></script>
