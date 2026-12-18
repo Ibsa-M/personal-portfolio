@@ -54,6 +54,6 @@ Open http://localhost:4173/.
 ## Contact
 
 - Email: magarsaibsa25@gmail.com
-- WhatsApp / Phone: +251 934 874 799
+- WhatsApp / Call: +251 934 874 799
 - GitHub: https://github.com/Ibsa-M
 - LinkedIn: https://linkedin.com/in/ibsa-magarsa-054b18367/
