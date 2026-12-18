@@ -10,38 +10,25 @@ https://ibsa-magarsa.vercel.app/
 
 ## Features
 
-- Mobile-first layout with sticky navigation
-- Light and dark themes with system preference and persisted choice
-- Accessible menu, skip link, visible focus styles, and semantic sections
-- IntersectionObserver reveal behavior with reduced-motion support
-- Project case-study pages
-- Resume download
+- Centered hero with portrait, animated typing tagline, contact row, and optional subtle constellation canvas (disabled on `< 768px`, `prefers-reduced-motion`, and print)
+- Light and dark themes with system preference, persisted choice, and anti-flash initialization
+- Merged filterable **Experience & Community** timeline and **Achievements & Certifications** grid (progressively enhanced, keyboard-accessible)
+- Two-card **Get In Touch** section with Formspree-ready message form and direct contact links
+- Accessible project case studies with screenshot gallery lightbox
+- Text-based, ATS-friendly resume PDF (`files/Ibsa_Resume.pdf`)
 - SEO metadata, Open Graph, JSON-LD, sitemap, and robots.txt
-- Inline SVG icons and a 480px WebP portrait
 
-## Structure
+## Image Manifest
 
-```text
-.
-├── index.html
-├── style.css
-├── script.js
-├── site-config.js
-├── seo.js
-├── vercel.json
-├── 404.html
-├── favicon.svg
-├── sitemap.xml
-├── robots.txt
-├── files/
-│   ├── Ibsa_Resume.pdf
-│   ├── My_Photo.jpg
-│   └── My_Photo.webp
-└── projects/
-    ├── weha-health.html
-    ├── flyrank-billing.html
-    └── ccts.html
-```
+| File | Dimensions | Used In |
+| --- | --- | --- |
+| `files/My_Photo.webp` | 480×480 | Hero portrait & Open Graph image |
+| `files/wehahealth_photo.webp` | 1400×686 | Weha Health project card cover & `projects/weha-health.html` gallery |
+| `files/WehaSahara_photo.webp` | 1400×680 | `projects/weha-health.html` gallery |
+| `files/CCTS_photo.webp` | 1400×680 | CCTS project card cover & `projects/ccts.html` gallery |
+| `files/Countries-App-Mobile-Photo.webp` | 493×604 | Countries App coursework card thumbnail |
+| `files/IOAI_photo.webp` | 1400×680 | IOAI entry in Experience & Community (website screenshot) |
+| `files/AOAI_photo.webp` | 1400×680 | AOAI entry in Experience & Community (website screenshot) |
 
 ## Run locally
 
@@ -62,12 +49,11 @@ Open http://localhost:4173/.
 4. Set **Output Directory** to `.`.
 5. Deploy. `vercel.json` configures clean URLs, response security headers, and asset caching.
 
-Vercel creates preview deployments for pull requests and production deployments from the configured production branch. Use the PR preview URL to check changes before merging.
-
-`site-config.js` is the single runtime site-URL setting used to derive page canonical URLs, Open Graph URLs/images, and JSON-LD URLs. Because this site has no build step, the static fallback metadata plus `sitemap.xml` and `robots.txt` mirror the same placeholder and must be updated together when the final Vercel project name is confirmed.
+`site-config.js` holds `PORTFOLIO_SITE_URL` and `FORMSPREE_ENDPOINT`.
 
 ## Contact
 
 - Email: magarsaibsa25@gmail.com
+- WhatsApp / Phone: +251 934 874 799
 - GitHub: https://github.com/Ibsa-M
 - LinkedIn: https://linkedin.com/in/ibsa-magarsa-054b18367/
